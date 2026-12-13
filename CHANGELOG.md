@@ -16,3 +16,6 @@
 
 ## 2026-12-13
 - Scheduled update skipped: Facebook asked for a sign-in in the built-in browser again. No posts read, no changes. State file left as-is (lastRun still Dec 10), so the next run covers the gap.
+
+## 2026-12-13
+- Put the project on GitHub (JavidCode/Little-Treasures-Help-Desk, public) with a GitHub Pages demo.

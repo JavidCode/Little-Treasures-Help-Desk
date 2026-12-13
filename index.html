@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little T help desk</title>
+<meta name="claude:search" content="An unofficial, searchable help guide with a can-I-sell-this checker, add-to-calendar sale dates, an earnings estimator, printable checklists and a pricing guide, including the current list of items not accepted, for sellers, shoppers and workers at a large seasonal kids' consignment sale in Louisville. Visitors search or tap a topic to read short answers to the questions people ask most, each marked by source and how often it comes up. Bright tag-and-hanger look with question cards grouped by topic, like a community FAQ or neighbor-built directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and friendly: a neighbor's help desk for a busy sale season
+   IDEA the consignment tag itself: card stock, safety pin, hanger hook, barcode
+   PICTURE a big tilted sale tag on a hanger that carries the search box
+   COLOUR cobalt ground for the header band, white page, sunshine-yellow tags, one pink accent
+   TYPE Baloo 2 for headings, Nunito Sans for text
+   LAYOUT header band with the tag and search; topic chips; "most asked" row; topic sections of cards; phone stacks title, tag, chips */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#141a33,#eef1ff);--soft:light-dark(#4a5170,#aab3d6);
+--band:light-dark(#2346d8,#16235e);--bandink:#ffffff;--tag:#ffd34d;--tagink:#2a2200;
+--pink:light-dark(#e0306f,#ff7aa6);--card:light-dark(#f4f6ff,#18204a);--line:light-dark(#dde2f5,#2a3468);
+--off:light-dark(#e8f6ee,#123a2a);--offink:light-dark(#0f6a3a,#7fe0ab);--adm:light-dark(#fff1c7,#3a3110);--admink:light-dark(#7a5a00,#ffd96b);
+--grp:light-dark(#eef0f8,#232c5c);--grpink:light-dark(#3a4270,#c3cbf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{background:var(--band);color:var(--bandink);padding-block:clamp(24px,4vw,48px) 0;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,5vw,52px);text-wrap:balance}
+.hero p{margin:12px 0 0;max-width:34em;color:#dfe5ff;font-size:17px}
+.dates{margin:18px 0 26px;display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill.hot{background:var(--tag);color:var(--tagink);border-color:var(--tag)}
+.tagbox{position:relative;padding:0 0 28px}
+.tagbox svg.hook{display:block;width:88px;height:70px;margin:0 auto -6px;position:relative;z-index:1}
+.tag{position:relative;background:var(--tag);color:var(--tagink);border-radius:14px;padding:30px 24px 22px;transform:rotate(-2deg);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--band);box-shadow:inset 0 0 0 3px rgba(0,0,0,.15)}
+.tag label{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;margin:6px 0 8px}
+.tag input{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:10px;border:2px solid #2a2200;background:#fffdf3;color:#141a33;min-height:48px}
+.tag input:focus{outline:3px solid var(--pink);outline-offset:2px}
+.tag .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:14px;font-weight:700}
+.bars{display:flex;gap:2px;height:26px;align-items:stretch}
+.bars i{display:block;background:#2a2200}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:thin}
+.chip{flex:none;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--band)}
+.chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.chip b{font-weight:600;opacity:.7;margin-left:4px}
+main{padding-block:24px 40px}
+.how{font-size:15px;color:var(--soft);margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.src{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.s-official{background:var(--off);color:var(--offink)}.s-admin,.s-post{background:var(--adm);color:var(--admink)}.s-group{background:var(--grp);color:var(--grpink)}
+.qa .foot a{font-weight:700;color:var(--pink);white-space:nowrap}
+.qa.na{border-color:color-mix(in srgb,var(--pink) 45%,var(--line))}
+.qa.na ul{columns:2 13em;column-gap:20px}
+.qa.na li{break-inside:avoid}
+a.pill{text-decoration:none}
+.most h2,.sec h2{font-size:clamp(26px,3vw,32px);margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec h2 small,.most h2 small{font:600 15px "Nunito Sans",sans-serif;color:var(--soft)}
+.toprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.tcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:44px}
+.tcard:hover{border-color:var(--band)}
+.tcard strong{display:block;font-size:16px;line-height:1.3}
+.tcard span{display:block;margin-top:6px;font-size:14px;color:var(--soft)}
+.meter{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.qa h3{font-size:20px;line-height:1.2}
+.qa p,.qa ul{margin:8px 0 0}
+.qa ul{padding-left:20px}
+.qa li{margin:2px 0}
+.qa .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--soft)}
+.qa mark{background:color-mix(in srgb,var(--tag) 70%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td.t{white-space:nowrap}
+.empty{display:none;background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:24px;text-align:center;font-weight:600}
+footer{background:var(--band);color:#e8ecff;padding-block:32px;font-size:15px}
+footer h2{font-size:24px;color:#fff;margin-bottom:8px}
+footer p{max-width:62em;margin:8px 0}
+.tools h2{font-size:clamp(26px,3vw,32px);margin:4px 0 12px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:thin}
+.tab{flex:none;font:inherit;font-weight:700;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:var(--band)}.tab:focus-visible,.panel button:focus-visible,.panel input:focus-visible,.panel select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.tab[aria-selected=true]{background:var(--tag);border-color:var(--tag);color:var(--tagink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,2.4vw,24px);margin-bottom:8px}
+.panel[hidden]{display:none}
+.panel h3{font-size:22px;margin-bottom:4px}
+.panel .lede{margin:0 0 12px;color:var(--soft)}
+.panel input[type=search],.panel input[type=number],.panel select{font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:10px 18px;min-height:44px;background:var(--band);color:#fff;cursor:pointer}
+.btn.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.ex button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.res{display:grid;gap:8px;margin-top:14px}
+.res>div{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.res b{display:block}.res p{margin:2px 0 0;font-size:15px;color:var(--soft)}.res a{color:var(--pink);font-weight:700}
+.v{flex:none;width:86px;text-align:center;font-weight:800;font-size:13px;border-radius:6px;padding:3px 6px}
+.v-no{background:light-dark(#ffdbe7,#4a1027);color:light-dark(#9a1240,#ff9cc0)}.v-yes{background:var(--off);color:var(--offink)}.v-check{background:var(--adm);color:var(--admink)}
+.small{font-size:14px;color:var(--soft);margin:12px 0 0}.small a{color:var(--pink);font-weight:700}
+.cal{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.cal li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.cal li.past{opacity:.55}.cal input{width:22px;height:22px;accent-color:var(--band)}
+.cal .when{display:block;font-size:14px;color:var(--soft)}.cal a{font-size:14px;font-weight:700;color:var(--pink);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.est label{font-weight:700;font-size:15px;display:block;margin-bottom:4px}
+.est input[type=range]{width:100%;accent-color:var(--band);min-height:44px}
+.big{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.big div{flex:1 1 160px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.big span{display:block;font-size:14px;color:var(--soft);font-weight:700}.big strong{font:800 30px/1.1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.big div.hi{background:var(--tag);border-color:var(--tag);color:var(--tagink)}.big div.hi span{color:var(--tagink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tr.me td{font-weight:800}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.lists section{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lists h4{font:800 18px "Baloo 2",sans-serif;margin:0 0 6px}
+.lists label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;cursor:pointer}
+.lists input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--band)}
+.lists input:checked+span{text-decoration:line-through;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--band);color:#fff;font:800 18px "Baloo 2",sans-serif}
+.steps b{display:block}.steps p{margin:2px 0 0;font-size:15px;color:var(--soft)}.steps a{color:var(--pink);font-weight:700}
+.qa.flash{outline:3px solid var(--pink);outline-offset:2px}
+@media print{body.pck>*:not(main),body.pck main>*:not(#tools),body.pck #tools>*:not(#p-list),body.pck .noprint{display:none!important}body.pck #p-list{display:block!important;border:0;padding:0}body.pck .lists{grid-template-columns:1fr 1fr}}
+.now{background:var(--tag);color:var(--tagink);border-bottom:3px solid #2a2200}
+.now .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-block:10px;font-weight:700;font-size:16px;line-height:1.35}
+.now b{font:800 13px "Nunito Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#2a2200;color:var(--tag);border-radius:6px;padding:3px 8px}
+.now a{color:inherit;font-weight:800;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.lim{display:grid;gap:10px}
+.lim .grp{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lim h4{font:800 17px "Baloo 2",sans-serif;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lim h4 span{font:700 14px "Nunito Sans",sans-serif;color:var(--soft)}
+.ctr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.ctr:first-of-type{border-top:0}
+.ctr label{font-size:15px;font-weight:600}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 22px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.step button:active{background:var(--line)}
+.panel .step input{width:64px;text-align:center;font:700 17px "Nunito Sans",sans-serif;padding:8px 4px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--offink);transition:width .2s}
+.bar.near i{background:#d99a00}.bar.over i{background:var(--pink)}
+.lstat{font-size:14px;font-weight:700;margin-top:4px}.lstat.over{color:var(--pink)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.tagbox{max-width:460px}}
+@media(max-width:600px){table{font-size:14px}.qa h3{font-size:19px}
+.top{padding-top:18px}.hero{gap:4px}.hero h1{font-size:34px}.hero p{font-size:15px;margin-top:6px;line-height:1.45}
+.dates{flex-wrap:nowrap;overflow-x:auto;margin:12px calc(-1*max(4vw,16px)) 4px;padding:0 max(4vw,16px) 6px;scrollbar-width:none}
+.dates::-webkit-scrollbar{display:none}.pill{flex:none;display:inline-flex;align-items:center;min-height:40px}
+.tagbox{padding-bottom:18px;max-width:none}.tagbox svg.hook{width:54px;height:42px;margin-bottom:-4px}
+.tag{padding:22px 16px 14px;transform:rotate(-1deg)}.tag label{font-size:19px;margin:4px 0 6px}.tag .meta{margin-top:8px}
+.chiprow{padding-block:8px}.chip{min-height:40px;font-size:14px;padding:6px 12px}
+.panel{padding:14px}.panel h3{font-size:20px}.lede{font-size:15px}
+.ex button{min-height:44px}.btn{width:100%}.row{flex-direction:column;align-items:stretch}
+.qa .foot a,.small a,.res a,.steps a{display:inline-flex;align-items:center;min-height:44px}
+.cal li{grid-template-columns:auto 1fr;padding:10px 12px}.cal li a{grid-column:2;min-height:36px;display:inline-flex;align-items:center}
+.big strong{font-size:26px}.big div{flex-basis:120px;padding:10px 12px}
+.how{font-size:14px;gap:6px 10px}
+.qa{padding:0}.qa>*{margin-inline:16px}.qa>:last-child{margin-bottom:14px}
+.qa.fold>:not(h3){display:none}
+.qa h3[role=button]{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;padding:14px 16px;min-height:52px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qa h3[role=button]::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.qa:not(.fold) h3[role=button]::after{transform:rotate(-135deg) translateY(-2px)}
+.qa h3[role=button]:focus-visible{outline:3px solid var(--pink);outline-offset:-3px;border-radius:14px}
+.grid{gap:8px}.sec h2,.most h2{margin:22px 0 10px}
+.tcard{padding:12px 14px}}
+@media(prefers-reduced-motion:no-preference){.tag{transition:transform .25s}.tag:focus-within{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<div class="now" id="now" hidden><div class="wrap"><b id="nowtag">Now</b><span id="nowtxt"></span></div></div>
+<header class="top">
+ <div class="wrap hero">
+  <div>
+   <h1>Little T help desk</h1>
+   <p>Answers to the questions sellers, shoppers and workers ask most about Louisville's Little Treasures Kid's Sale, collected from three years of group posts, the sale team’s own posts and the official site.</p>
+   <div class="dates">
+    <span class="pill hot">Spring sale: Feb 12–14, 2027</span>
+    <a class="pill hot" href="#s-notaccepted">New: what’s not accepted this season</a>
+    <a class="pill" href="#tools" data-tab="check">Can I sell this?</a>
+    <a class="pill" href="#tools" data-tab="cal">Add dates to my calendar</a>
+   </div>
+  </div>
+  <div class="tagbox">
+   <svg class="hook" viewBox="0 0 88 70" aria-hidden="true"><path d="M44 66V40c0-10 18-10 18-22S53 4 44 4 30 9 30 16" fill="none" stroke="#e9edff" stroke-width="5" stroke-linecap="round"/><path d="M4 66h80" stroke="#e9edff" stroke-width="5" stroke-linecap="round"/></svg>
+   <div class="tag">
+    <label for="q">What do you need to know?</label>
+    <input id="q" type="search" placeholder="Try car seat, +1, hangers, totals…" autocomplete="off">
+    <div class="meta"><span id="count">Loading…</span><div class="bars" aria-hidden="true" id="bars"></div></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="chips" aria-label="Topics"><div class="wrap chiprow" id="chips"></div></nav>
+
+<main class="wrap">
+ <section class="tools" id="tools" aria-label="Tools">
+  <h2>Get ready for the sale</h2>
+  <div class="tabs" id="tooltabs" role="tablist">
+   <button class="tab" role="tab" data-t="check" aria-selected="true">Can I sell this?</button>
+   <button class="tab" role="tab" data-t="cal" aria-selected="false">Key dates</button>
+   <button class="tab" role="tab" data-t="earn" aria-selected="false">Earnings estimate</button>
+   <button class="tab" role="tab" data-t="list" aria-selected="false">Checklists</button>
+   <button class="tab" role="tab" data-t="first" aria-selected="false">First time selling</button>
+   <button class="tab" role="tab" data-t="price" aria-selected="false">Pricing guide</button>
+   <button class="tab" role="tab" data-t="lim" aria-selected="false">Limits counter</button>
+  </div>
+  <div class="panel" id="p-check" role="tabpanel">
+   <h3>Can I sell this?</h3>
+   <p class="lede">Type an item to check it against this season's not-accepted list and the gear rules.</p>
+   <input type="search" id="ckq" placeholder="e.g. crib, Squishmallow, diaper bag" autocomplete="off" aria-label="Item to check">
+   <div class="ex" id="ckex"></div>
+   <div class="res" id="ckres" aria-live="polite"></div>
+   <p class="small">Always check recalls at <a href="https://www.cpsc.gov/Recalls">cpsc.gov</a>. Inspectors at drop-off make the final call.</p>
+  </div>
+  <div class="panel" id="p-cal" role="tabpanel" hidden>
+   <h3>Spring 2027 key dates</h3>
+   <p class="lede">Tick the ones you need, then add them to your phone's calendar. Each one comes with a reminder.</p>
+   <ul class="cal" id="callist"></ul>
+   <div class="row"><button class="btn" id="calgo">Add ticked dates to my calendar</button><span class="small" id="calmsg" style="margin:0">Works with iPhone, Outlook and most calendar apps. For Google Calendar, use the links.</span></div>
+  </div>
+  <div class="panel" id="p-earn" role="tabpanel" hidden>
+   <h3>What might I make?</h3>
+   <p class="lede">A rough estimate. Sellers keep 70% of sales, or more if they work shifts.</p>
+   <div class="est">
+    <div><label for="e-n">Items you'll bring</label><input type="number" id="e-n" min="20" max="500" value="150" inputmode="numeric"></div>
+    <div><label for="e-p">Average price ($)</label><input type="number" id="e-p" min="1" max="100" step="0.5" value="4" inputmode="decimal"></div>
+    <div><label for="e-s">Share that sells: <span id="e-sv">50%</span></label><input type="range" id="e-s" min="20" max="90" step="5" value="50"></div>
+    <div><label for="e-w">Hours you'll work</label><select id="e-w"></select></div>
+   </div>
+   <div class="big" id="e-out"></div>
+   <div class="tbl"><table id="e-tbl"></table></div>
+   <p class="small">Your share is after the $20 registration fee you prepay. Items that sell on half-price day bring in half. With Drop & Go, unsold items are donated. Check the current perks table before counting on a percentage.</p>
+  </div>
+  <div class="panel" id="p-list" role="tabpanel" hidden>
+   <h3>Checklists</h3>
+   <p class="lede noprint">Tick things off as you go. Ticks are saved on this device.</p>
+   <div class="lists" id="lists"></div>
+   <div class="row noprint"><button class="btn" id="ckprint">Print checklists</button><button class="btn alt" id="ckclear">Clear ticks</button></div>
+  </div>
+  <div class="panel" id="p-first" role="tabpanel" hidden>
+   <h3>New to selling? Start here</h3>
+   <p class="lede">The whole season in seven steps. Each link opens the full answer.</p>
+   <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="panel" id="p-lim" role="tabpanel" hidden>
+   <h3>Limits counter</h3>
+   <p class="lede">Count as you sort so you don't go over at drop-off. Your counts are saved on this device.</p>
+   <div class="lim" id="lim"></div>
+   <div class="row"><button class="btn alt" id="limclear">Reset counts</button></div>
+   <p class="small">Limits used in recent seasons. Check the seller handbook for this season's numbers before you drop off.</p>
+  </div>
+  <div class="panel" id="p-price" role="tabpanel" hidden>
+   <h3>Pricing guide</h3>
+   <p class="lede">What sellers and shoppers in the group say actually sells. Not official prices.</p>
+   <div class="tbl"><table id="ptbl"></table></div>
+   <p class="small">The quickest sellers keep most clothes at $3–5. Shoppers' half-price hauls usually work out to $2–4 an item. The group doesn't allow pricing questions with a photo or link. <a href="https://www.facebook.com/groups/51828924218/search/?q=price">See price posts ↗</a></p>
+  </div>
+ </section>
+ <p class="how"><span>How to read a card:</span><span class="src s-official">Official site</span>from littletsale.com <span class="src s-post">Sale team post</span>announcements from the sale team <span class="src s-admin">Sale team reply</span>what admins answered in the group <span class="src s-group">Seller tips</span>what experienced sellers and shoppers say</p>
+ <section class="most" id="most"><h2>Asked most often <small>group posts from Dec 2025 to Dec 2026</small></h2><div class="toprow" id="toprow"></div></section>
+ <div id="secs"></div>
+ <div class="empty" id="empty">Nothing matches that yet. Try a shorter word, or ask in the Facebook group.</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <h2>About this guide</h2>
+  <p>This is an unofficial guide made by a group member. It isn't run by or affiliated with Little Treasures Kid's Sale. Answers are paraphrased from about 1,500 posts in the Louisville Facebook group from the past year (December 2025 to December 2026), about 930 more from 2024 and 2025, the sale team’s posts and littletsale.com. Names and photos have been left out. "About N posts" counts the past year only.</p>
+  <p>Links marked "Group posts" and "See the post" open the private Facebook group, so they only work for members.</p>
+  <p>Rules, limits and times change from season to season. Before you drop off or shop, check the seller handbook and <a href="https://littletsale.com/location/louisville/">littletsale.com</a>, or email info@littletsale.com.</p>
+ </div>
+</footer>
+
+<script>
+{
+const CATS=[
+['dates','Dates & schedule'],['notaccepted','Not accepted (new list)'],['changes','What’s changed since 2024'],['register','Registering to sell'],['accepted','What’s accepted'],['limits','Limits'],
+['tagging','Tagging & packaging'],['pricing','Pricing'],['dropoff','Drop-off & Drop & Go'],['presale','Pre-sales & tickets'],
+['shopping','Shopping the sale'],['work','Working shifts'],['after','Totals, pick-up & checks'],['supplies','Hangers & supplies']];
+const Q=[
+{c:'dates',s:'official',q:'When and where is the next Louisville sale?',a:`<p>The Spring & Summer sale is <b>Feb 12–14, 2027</b> at MidAmerica Sports Center, 1906 Watterson Trail, Louisville 40299.</p><div class="tbl"><table><tr><th>Day</th><th>What happens</th></tr>
+<tr><td class="t">Mon Feb 8</td><td>Drop & Go drive-thru, 9am–8pm</td></tr><tr><td class="t">Tue Feb 9</td><td>Regular drop-off by appointment, 8am–7pm</td></tr>
+<tr><td class="t">Wed Feb 10</td><td>Worker pre-sales (Early Bird 12pm, Peeps 3pm, All Workers 5pm)</td></tr><tr><td class="t">Thu Feb 11</td><td>Drop & Go seller pre-sale 9am, seller pre-sale 1pm, $20 VIP 5pm</td></tr>
+<tr><td class="t">Fri–Sat</td><td>Open to everyone, 10am–7pm</td></tr><tr><td class="t">Sun Feb 14</td><td>Half-price pre-sale 11am (sellers + VIP), public half-price 1pm–5pm</td></tr>
+<tr><td class="t">Wed Feb 17</td><td>Seller pick-up, 12pm–6pm</td></tr></table></div>`,n:68},
+{c:'dates',s:'group',q:'When is the fall sale usually?',a:`<p>The fall/winter sale is usually in mid-to-late August, and Spaghetti Straps (the women's sale) runs in the same building that weekend. The spring sale is usually in February. Dates depend on when the venue is free, so they won't line up with every school calendar.</p>`},
+{c:'dates',s:'admin',q:'How early do people line up on seller pre-sale day?',a:`<p>For a 9am seller entry, people usually start lining up around 7am. Parking gets tight right at opening. If your +1 comes later, you can meet them at the door.</p>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Clothes',a:`<p>Posted by the sale team on Dec 10, 2026, for the Spring 2027 sale. Some items are new to the list this season.</p><ul><li>Stained, smoky or musty-smelling items</li><li>Outdated styles, more than 4–5 years old</li><li>Maternity clothes</li><li>Vacation or date-specific items</li><li>Team-specific uniforms</li><li>Camp shirts and DIY shirts</li><li>Used underwear</li><li>Inappropriate graphics or sayings</li><li>Infant buntings</li><li>3-initial monogrammed items</li><li>Weighted sleep sacks</li><li>Recital dance and gymnastics costumes (spring and summer sale)</li></ul>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Toys',a:`<ul><li>Anything recalled (check cpsc.gov)</li><li>Missing pieces, damaged or not working</li><li>Remote-control toys, unless new in box</li><li>DVDs and Blu-rays</li><li>CD players, used charging cords and adapters</li><li>Soft infant toys, including Fisher-Price Learn & Play puppies, soccer balls and LeapFrog baby tads</li><li>Dollar-store and kids’-meal toys</li><li>Bagged puzzles</li><li>Random or mismatched bags of toys</li><li>Undressed Barbies and baby dolls</li><li>Obsolete tech toys and games, including Tag Reader</li><li>VTech Go! Go! Smart Wheels</li><li>GeoTrax</li><li>Used craft and Crayola items, including Easy-Bake Ovens</li><li>Stuffed animals without batteries (except Squishmallows)</li><li>Porcelain dolls and fragile figurines</li><li>M-rated video games</li><li>Textbooks, workbooks and writing books</li><li>Adult books, cookbooks and parenting books</li><li>Purses, bags, lunchboxes and backpacks</li><li>Stuffies, Pillow Pets, Snuggies, and Squishmallows under 12 inches</li><li>Camping tents</li></ul>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Books',a:`<ul><li>Almanacs, destination and map books</li><li>Guinness and Ripley’s books</li><li>Magazines</li><li>Parenting, cooking and scrapbooking books</li><li>Books with tapes</li><li>Highlights</li><li>Yellowed books, worn spines, torn pop-ups</li><li>Out-of-season books</li><li>Chick-fil-A and McDonald’s books</li><li>Dollar-spot and Bendon books</li><li>Dolly Parton Imagination Library books</li><li>Chicken Soup for the Soul</li><li>Twilight</li><li>Books missing pieces (LEGO figures, microphones, CDs, wands, jewelry, stickers)</li><li>Coloring books that aren’t new or are missing pages</li><li>Books taped together</li><li>Books with writing inside or out</li></ul>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Bargain bins',a:`<ul><li>Bagged pants and bagged outfits</li><li>Onesies or sleepers over 24 months</li><li>Bath toys, unless new</li><li>Mixed bags: each bag must be one category</li><li>Hangers for sale, unless zip-tied at both ends, 10 or more</li><li>Watches, jewelry and sunglasses</li><li>Purses, bags, lunchboxes and backpacks</li><li>Stuffies, Pillow Pets, Snuggies, and Squishmallows under 12 inches</li><li>Used makeup and nail polish</li><li>Blow dryers and straighteners</li><li>Used infant-care items (nose suckers, Frida items)</li><li>Teething items and pacifiers, unless new</li></ul>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Large items',a:`<ul><li>Car seats without a visible manufacture date, or with less than a year left before expiring (most last 7–10 years)</li><li>MamaRoo swings versions 1.0–4.0 and RockaRoo rockers, unless the recall fix has been done</li><li>Dirty strollers</li><li>Ripped or dirty Pack ’n Plays</li></ul>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Baby equipment',a:`<ul><li>Anything recalled</li><li>Car seats expired or expiring within a year</li><li>Cribs made before June 28, 2011</li><li>Diaper bags</li><li>Baby carriers and wraps</li><li>Sanitizers</li><li>Baby Brezza and other formula makers</li><li>Potty seats</li><li>Diaper Genies</li><li>Scales</li><li>Outdated equipment like Johnny Jump Ups</li><li>Breast pumps</li><li>Free items from the hospital</li><li>Formula that’s expired, within 2 months of expiring, or opened</li><li>Shopping cart and high chair covers</li><li>Plastic or wire clothes hangers</li></ul>`},
+{c:'notaccepted',s:'post',u:'https://www.facebook.com/groups/51828924218/posts/10164635814074219/',q:'Kid decor',a:`<ul><li>Wall hangings and canvas art</li><li>Bedding sets</li><li>Queen and king sheets</li><li>Blankets, except receiving, muslin or new in package</li><li>Homemade blankets, including crochet</li><li>Pillows (except Squishmallows)</li><li>Sleeping bags and Nap Buddies</li><li>Bathroom decor, shower curtains, window curtains and rods</li><li>Lamps</li><li>Crib mobiles</li><li>Trinkets, keepsakes and jewelry holders</li><li>Party supplies</li></ul>`},
+{c:'changes',s:'group',g:'shifts',q:'Worker perks used to count shifts, now they count hours',a:`<p>In 2024 and 2025, perks went by number of shifts: 1 shift got the worker pre-sale, 2 got Peeps plus 75% of sales, and 3 (one a re-sort) got Early Bird plus 80%. The site now lists perks by hours worked: 8–10 hours for 75%, 12 hours with a re-sort for 80%. Use the current table under Working shifts.</p>`},
+{c:'changes',s:'group',g:'VIP',q:'The VIP pre-sale ticket went from $10 to $20',a:`<p>VIP tickets were $10 in 2024. They're $20 for Spring 2027, and still include a +1 and entry to the half-price pre-sale.</p>`},
+{c:'changes',s:'group',g:'restock',q:'Restock sellers aren’t offered right now',a:`<p>In 2024 and 2025, a restock seller option let late sellers add items mid-sale, with their own pre-sale. Recent seasons haven't offered it, so register on time.</p>`},
+{c:'changes',s:'group',g:'half price',q:'Half-price Sunday hours moved',a:`<p>Half-price day used to run 2–6pm. For Spring 2027 it's 1–5pm for the public, with an 11am pre-sale for sellers and VIPs.</p>`},
+{c:'changes',s:'group',g:'limit',q:'The limits have stayed the same',a:`<p>Posts from 2024 to now give the same numbers: <b>250 hanging items</b> (one Z-rack), <b>500 items total</b>, and <b>50 hanging items per gender</b> for newborn to 12 months. The not-accepted list is what changes most each season.</p>`},
+{c:'register',s:'official',q:'How do I start selling?',a:`<p>Register as a new or returning seller on <b>littletsale.com/sell</b> and prepay the $20 fee. Spring 2027 registration opens <b>Dec 10 at 8pm</b>. After that:</p><ul><li>sort and hang your items</li><li>enter barcodes and tag everything</li><li>book a drop-off time</li><li>collect your check after the sale</li></ul><p>Sellers get 70% of sales, or up to 80% if they work shifts, plus early shopping at the pre-sales.</p>`,n:57},
+{c:'register',s:'group',q:'Do I need PayPal? It charged me but says I’m not registered.',a:`<p>Payment goes through PayPal. If the charge went through but your account still says unpaid, forward the receipt with your consignor number to info@littletsale.com. Don't keep clicking pay: one seller got charged several times by refreshing.</p>`,n:7},
+{c:'register',s:'admin',q:'I missed registration. Is there a waitlist or restock option?',a:`<p>In recent seasons the answer has been no: there was no restock or late seller sign-up. Set a reminder for registration night. Spots fill fast.</p>`,n:14},
+{c:'register',s:'admin',q:'Do returning sellers get to register early?',a:`<p>Working at least one shift at the last sale gets you about a one-hour head start on the next registration. Just selling doesn't.</p>`},
+{c:'register',s:'group',q:'Little T or Spaghetti Straps: which sale does this go in?',a:`<p>Women's and adult brands go to <b>Spaghetti Straps</b>, the ladies' sale. Teen sizes XS–XL and juniors go to Little T's teen section. The two sales have separate logins, barcodes and sales totals.</p>`,n:30},
+{c:'register',s:'group',q:'I moved. How do I change the address my check goes to?',a:`<p>Email info@littletsale.com with your consignor number and new address well before the sale ends.</p>`},
+{c:'accepted',s:'admin',q:'How do I know if something will be accepted?',a:`<p>Check the accepted and not-accepted lists for that season on littletsale.com. The team's rule of thumb is <b>clean, current and complete</b>. If you're still unsure, post one clear question in the group. A group rule bans pricing questions with photos or links.</p>`,n:284},
+{c:'accepted',s:'admin',q:'Fall or spring? My item could go either way.',a:`<p>Go by the print and style, not the color. Long sleeves and pants in a floral are fine for fall. Bunnies, suns and swim prints are spring. Some examples from the group:</p><ul><li>fur-lined Crocs are fall, regular Crocs are spring</li><li>bathrobes are fall unless they have a spring print</li><li>overalls are fine with or without a shirt underneath</li></ul><p>If it doesn't sell, keep it for the next season.</p>`,n:50},
+{c:'accepted',s:'admin',g:'car seat',q:'What are the car seat rules?',a:`<p>A car seat needs a <b>visible manufacture date</b> and <b>at least one year left before it expires</b>, counted from drop-off. If it shows only a manufacture date, look up the brand's lifespan (many are 7–10 years). Always check for recalls before you sell one.</p>`,n:17},
+{c:'accepted',s:'admin',g:'monitor',q:'Electronics and monitors?',a:`<p>Anything with a plug or batteries gets tested at drop-off, so bring the cord and working batteries. A camera without its matching monitor isn't accepted, because it can't be tested. New in box is the exception.</p>`,n:10},
+{c:'accepted',s:'admin',g:'costume',q:'Costumes and dress-up clothes?',a:`<p>Kids' sizes only. Adult and teen costumes aren't taken. Dress-up items, like toy-aisle vests and hats, go with toys. Halloween costumes are clothing. Keep costumes separate from your other clothes of the same size.</p>`,n:23},
+{c:'accepted',s:'admin',g:'teen',q:'What goes in the teen section?',a:`<p>Casual teen and junior sizes XS–XL. XXS and 00 go in with XS. Men's-size uniform pants aren't accepted. Sellers say skinny jeans aren't selling right now.</p>`,n:22},
+{c:'accepted',s:'admin',q:'Toys: dolls, Squishmallows, ride-ons, bounce houses?',a:`<ul><li>Dolls and Barbies must be dressed.</li><li>Squishmallows sell well, but ones smaller than 12 inches are now on the not-accepted list.</li><li>Power Wheels and other big toys must be out of the box and put together, so shoppers can see them.</li><li>Bounce houses need their blower, but they don't have to be set up.</li><li>Paw Patrol vehicles sell with or without the pups.</li></ul>`,n:61},
+{c:'accepted',s:'admin',q:'Baby gear: pumps, pillows, sleep sacks, scales?',a:`<p>Answers from the team:</p><ul><li>Breast pumps are on the current not-accepted list. The team has said Haakaa-style silicone collectors were OK, so ask before you tag one.</li><li>Infant scales are not.</li><li>Boppy pillows just need a tag pinned on.</li><li>Sleep sacks can be hung or bagged, but they sell better hung.</li><li>Car seat covers and nursing covers go bagged in the bargain bins.</li></ul>`,n:37},
+{c:'accepted',s:'admin',q:'Do I have to include the manual?',a:`<p>No. The team couldn't name any item that requires a manual. Include it if you have it.</p>`},
+{c:'accepted',s:'group',g:'recall',q:'How do I check an item for recalls?',a:`<p>Search the brand and model at <a href="https://www.cpsc.gov/Recalls">cpsc.gov/Recalls</a> before you tag it. This matters most for car seats, sleepers, gates and anything for infants.</p>`},
+{c:'limits',s:'admin',q:'What counts toward the hanging limit?',a:`<p><b>Everything on a hanger counts</b> toward your overall hanging limit at the kids' sale (250 has been the number), including coats, snowsuits, costumes and sports pants. Infant sizes have their own, smaller hanging limit. A hung sleep sack counts toward it. Spaghetti Straps has its own, much lower limit. Check the current numbers on the season's limits page.</p>`,n:34},
+{c:'limits',s:'admin',q:'How many shoes can I bring?',a:`<p>The limit has been 10 pairs per gender, with a few exceptions spelled out in the seller handbook. Cleats count as shoes and go in with the shoes at drop-off.</p>`,n:46},
+{c:'limits',s:'admin',q:'Can two people in one house sell?',a:`<p>Yes. Each person needs their own consignor number. You can drop off together, but tell the inspectors you have two numbers so they track limits separately.</p>`},
+{c:'tagging',s:'official',q:'What can I use for tags?',a:`<p>There are three options:</p><ul><li>print the official tag template on card stock</li><li>use 3×5 index cards, safety-pinned vertically</li><li>buy pre-cut tags at the sale, 100 for $2, cash only</li></ul>`},
+{c:'tagging',s:'official',g:'barcode',q:'How do barcodes work?',a:`<p>Enter your items in your seller account, then pick one:</p><ul><li><b>We Print, You Pick Up.</b> You get an email when they're ready to collect at MidAmerica. Watch the order deadline.</li><li><b>Print Your Own</b> on Avery 5160 labels.</li></ul><p>Orders over 500 barcodes aren't printed. A barcode with "NO DISC" means the item stays full price on half-price day. A blank one means it will be discounted.</p>`,n:90},
+{c:'tagging',s:'group',q:'Do bagged toys and books need a tag, or just a barcode?',a:`<p><b>Books:</b> a barcode is enough. Put it on the back, over the original barcode.</p><p><b>Bagged toys:</b> add a tag with a short description too. If the item and bag get separated, or the toy runners don't recognize it, the tag is what gets it back together.</p>`,n:19},
+{c:'tagging',s:'official',q:'Which way do hangers face?',a:`<p>Hook facing left, like a question mark. Plastic hangers are accepted but discouraged. Wire is strongly preferred. Group hangers by size and gender with rubber bands.</p>`,n:72},
+{c:'tagging',s:'group',q:'How do I pin tags without damaging clothes?',a:`<p>Use small, sharp safety pins and pin through a seam or the inside label. For delicate bamboo fabric, stick painter's tape inside first and pin through it. Avoid pinning through zippers: shoppers tug on tags to test them.</p>`,n:21},
+{c:'tagging',s:'group',q:'How do I package a toy with lots of pieces?',a:`<ul><li>Use XXL zip bags from Dollar Tree, sealed with packing tape, with the tag taped inside or out.</li><li>Tape boxed games and puzzles shut on two sides.</li><li>Zip-tie loose parts together, and packing-tape the barcode to the zip tie.</li><li>Plastic wrap holds sets together.</li></ul><p>Shoppers can check that a toy is complete at the "check it" table.</p>`,n:60},
+{c:'tagging',s:'admin',q:'My item runs small. Can I label it differently?',a:`<p>Yes. Write the tag size, then "fits like" and the real size, for example "4 (fits like 3)". Some sellers highlight it so shoppers don't miss it.</p>`},
+{c:'tagging',s:'group',q:'Hang pieces together or separately?',a:`<p>Shoppers mostly prefer singles, because kids often wear different sizes on top and bottom. Only put pieces together when they truly match. Hang pants and outfits: bagged pants and bagged outfits are on the current not-accepted list for the bargain bins.</p>`,n:55},
+{c:'pricing',s:'group',q:'Any rules of thumb for pricing?',a:`<p>Price what you'd happily pay at a busy sale. Lots of items compete, and well-priced things sell on day one. Some benchmarks sellers have shared:</p><ul><li>sweaters and other everyday basics: $3–6</li><li>Little Sleepies: $8–15</li><li>single Tonies: about $7</li><li>name-brand sets: $6–20</li></ul><p>A group rule bans pricing questions that include a photo or a link.</p>`,n:80},
+{c:'dropoff',s:'official',q:'How does regular drop-off work?',a:`<p>Book an appointment in your seller account and allow 20–30 minutes. Sign in at the registers, where you also <b>get your pre-sale ticket</b>. Then go through inspection for clothes, shoes, large items, toys and bargain bins. Anything that isn't accepted is handed back to you.</p>`,n:103},
+{c:'dropoff',s:'admin',q:'Can I come earlier or later than my appointment?',a:`<p>Usually you can come earlier, but appointments are full, so expect a wait. If you have a work shift the same day, drop off before or after it. Plan on about 30 minutes before your shift. You can make more than one trip if your large items don't fit in one load.</p>`},
+{c:'dropoff',s:'official',g:'drop and go',q:'What is Drop & Go?',a:`<p>Drop & Go is a drive-thru drop-off for sellers who donate everything that doesn't sell. Mark every tag with a <b>D</b> and let those items go to half price. Volunteers unload your trunk. You bring in large items yourself and fill out their claim tickets. As a thank-you, you get an early pre-sale. Drop & Go slots fill fast, so keep checking for openings.</p>`,n:69},
+{c:'dropoff',s:'group',q:'What’s the easiest way to haul everything in?',a:`<p>Use totes in a wagon or a rolling cart. Rubber-band hangers by size and gender, and sort toys into bags or boxes by category. Trash bags with a hole torn in the bottom work as covers for hanging clothes.</p>`,n:40},
+{c:'dropoff',s:'official',q:'How do large items work?',a:`<p>Large items get a claim ticket, which the seller fills out at drop-off. Shoppers tear off the pink stub, pay at checkout, then come back with the receipt to collect the item.</p>`,n:39},
+{c:'presale',s:'official',q:'Which pre-sale can I get into?',a:`<div class="tbl"><table><tr><th>Who</th><th>Pre-sale</th></tr><tr><td>Worked 12 hours</td><td>Early Bird (earliest)</td></tr><tr><td>Worked 6–10 hours, set-up or teardown</td><td>Peeps</td></tr><tr><td>Worked any shift</td><td>All Worker</td></tr><tr><td>Drop & Go sellers</td><td>Drop & Go seller pre-sale</td></tr><tr><td>Every seller</td><td>Seller pre-sale</td></tr><tr><td>Anyone with a $20 ticket</td><td>VIP, plus half-price pre-sale</td></tr></table></div>`,n:80},
+{c:'presale',s:'admin',g:'plus one',q:'Who counts as my +1? Can I bring my kids?',a:`<p>Every pre-sale ticket covers you plus one, and that's <b>strictly enforced</b>. During the early hours of seller pre-sale day, your +1 is either one adult or your children, not both. Later in the day, children no longer count as a +1. Each season's email gives the exact cut-off time. On half-price pre-sale day, kids don't count. Arrive together, or your +1 waits at the door for you.</p>`,n:31},
+{c:'presale',s:'admin',q:'I forgot or lost my pre-sale ticket.',a:`<p>Seller tickets are handed out at drop-off. Worker Early Bird tickets have been emailed. If you missed yours, come to your pre-sale anyway: once the ticketed line is in, staff can look you up. A friend using your ticket needs the actual ticket, not just your name.</p>`,n:70},
+{c:'presale',s:'admin',g:'VIP',q:'Can I still get a VIP ticket?',a:`<p>VIP tickets are capped (200 recently) and once they're gone, they're gone. Each one covers a +1 and also gets you into the half-price pre-sale. Check your spam folder for the emailed ticket.</p>`,n:17},
+{c:'shopping',s:'official',q:'What should I bring?',a:`<p>Bring your own bags, a basket or a rolling cart. Cash and cards are both accepted. Cards and Apple Pay carry a processing fee (about $1). It's hot inside, so dress light.</p>`},
+{c:'shopping',s:'group',q:'Should I bring kids or a stroller?',a:`<p>Kids are allowed, but it's crowded and wagons jam the aisles, so many parents leave them home. If you have a baby, wearing them frees up the stroller for carrying finds. If you need the restroom, park your cart along a wall. Shoppers say nothing goes missing.</p>`,n:50},
+{c:'shopping',s:'group',q:'Is it worth waiting for half-price day?',a:`<p>Often, yes. The racks are still full and the higher-priced items left over become a steal. Items marked "no discount" stay full price. Popular sizes and big-ticket gear like wagons go in the first days, though.</p>`,n:14},
+{c:'shopping',s:'group',q:'I bought something with missing pieces or lost an item.',a:`<p>Use the "check it" table before you buy. Afterwards, post the seller number in the group. Sellers often have the missing piece and will meet up. At pick-up, sellers also check the lost and found.</p>`,n:20},
+{c:'work',s:'official',q:'What do I get for working?',a:`<div class="tbl"><table><tr><th>Hours</th><th>Perk</th></tr><tr><td class="t">2–4</td><td>Worker pre-sale ticket</td></tr><tr><td class="t">6–7</td><td>Peeps pre-sale</td></tr><tr><td class="t">8–10</td><td>Peeps pre-sale + 75% of sales</td></tr><tr><td class="t">12</td><td>Early Bird pre-sale</td></tr><tr><td class="t">12 incl. a re-sort</td><td>Early Bird + 80% of sales</td></tr></table></div><p>Louisville extras: 3 inspector shifts get a $20 gift card, 3 runner shifts get a Fast Pass, and floor laying gets 12pm Early Bird entry.</p>`,n:75},
+{c:'work',s:'official',q:'Who can work, and when do sign-ups open?',a:`<p>You must be a seller, with at least 20 items. Spring 2027 shift sign-ups open <b>Jan 12 at 8pm</b> and must be final by Feb 1 at 11pm. Dropping incentivized shifts at the deadline can get your account suspended.</p>`},
+{c:'work',s:'admin',q:'I can’t make my shift. What now?',a:`<p>Reschedule, or find someone to take it. Trade posts in the group work. Being a little early or late is usually fine, as long as you sign in and out with the real time. Skipping a shift after you've used its perk leads to suspension.</p>`},
+{c:'work',s:'admin',q:'Is the floor-laying shift hard?',a:`<p>Yes. It's four hours of strenuous work laying plastic over the gym floor. That's why it comes with the earliest entry.</p>`},
+{c:'after',s:'admin',g:'totals',q:'When do my sales totals update?',a:`<p>Usually once a night after closing, and they're cumulative. They're uploaded by hand, so some nights they're late or skipped. Little T and Spaghetti Straps totals are separate. If a number drops suddenly, it's usually an upload mix-up that gets fixed.</p>`,n:19},
+{c:'after',s:'official',q:'How does pick-up work?',a:`<p>There's <b>one pick-up day</b> (Wed Feb 17, 12pm–6pm), with no early or late pick-ups. Someone else can collect for you. Unsold items are pre-sorted into groups of 50 consignor numbers, with a rack for hanging items and a row for everything else. Anything left after 6pm is donated.</p>`,n:64},
+{c:'after',s:'official',g:'check',q:'When do I get my check?',a:`<p>Checks are handed out at pick-up. If you don't come, it's mailed within 7–10 days. Drop & Go sellers can still come to pick-up just for the check.</p>`,n:32},
+{c:'after',s:'admin',q:'Are my unsold toys donated automatically?',a:`<p>No. Only items marked <b>D</b>, and Drop & Go items, are donated. Everything else waits for you at pick-up.</p>`,n:20},
+{c:'supplies',s:'group',q:'Where do I find wire hangers?',a:`<p>Grab them at the end of pick-up: they go fast, so come early or stay to help un-hang donations. Group members also regularly post free bags of hangers and pins for porch pick-up. Search the group for your ZIP code.</p>`,n:45},
+{c:'supplies',s:'group',q:'Where can I buy tags or bags?',a:`<p>Pre-cut tags are sold at MidAmerica during barcode pick-up and at the sale ($2 a bundle, cash). Dollar Tree XXL zip bags are the go-to for toys. Painter's tape around hanger hooks stops clothes from sliding off.</p>`}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const SRC={official:'Official site',admin:'Sale team reply',group:'Seller tips',post:'Sale team post'};
+const CG={dates:'sale dates',register:'register',accepted:'accepted',limits:'limit',tagging:'tag',pricing:'price',dropoff:'drop off',presale:'presale',shopping:'shopping',work:'shift',after:'pick up',supplies:'hangers',changes:'sale'};
+const GS=t=>'https://www.facebook.com/groups/51828924218/search/?q='+encodeURIComponent(t);
+const $=id=>document.getElementById(id);
+let cat='all';
+const plain=h=>h.replace(/<[^>]+>/g,' ');
+const card=(x,i)=>{const link=x.u?`<a href="${x.u}">See the post ↗</a>`:`<a href="${GS(x.g||CG[x.c]||'')}">Group posts ↗</a>`;return `<article class="qa${x.c==='notaccepted'?' na':''}" id="q${i}"><h3>${x.q}</h3>${x.a}<div class="foot"><span class="src s-${x.s}">${SRC[x.s]}</span>${x.n?`<span>about ${x.n} posts</span>`:''}${link}</div></article>`;};
+const tops=Q.map((x,i)=>({x,i})).filter(o=>o.x.n).sort((a,b)=>b.x.n-a.x.n).slice(0,8);
+const max=tops[0].x.n;
+$('toprow').innerHTML=tops.map(o=>`<a class="tcard" href="#q${o.i}"><strong>${o.x.q}</strong><span>about ${o.x.n} posts</span><div class="meter"><i style="width:${Math.round(o.x.n/max*100)}%"></i></div></a>`).join('');
+$('chips').innerHTML=`<button class="chip" data-c="all" aria-pressed="true">All<b>${Q.length}</b></button>`+CATS.map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="false">${l}<b>${Q.filter(x=>x.c===k).length}</b></button>`).join('');
+let seed=7;$('bars').innerHTML=Array.from({length:22},()=>{seed=seed*16807%2147483647;return `<i style="width:${1+seed%3}px"></i>`}).join('');
+function render(){
+ const term=$('q').value.trim().toLowerCase();
+ const words=term.split(/\s+/).filter(Boolean);
+ let shown=0;
+ $('secs').innerHTML=CATS.filter(([k])=>cat==='all'||cat===k).map(([k,l])=>{
+  const items=Q.map((x,i)=>({x,i})).filter(o=>o.x.c===k&&words.every(w=>(o.x.q+' '+plain(o.x.a)).toLowerCase().includes(w)));
+  shown+=items.length;
+  if(!items.length)return '';
+  return `<section class="sec" id="s-${k}"><h2>${l} <small>${items.length} answer${items.length>1?'s':''}</small></h2><div class="grid">${items.map(o=>card(o.x,o.i)).join('')}</div></section>`;
+ }).join('');
+ if(words.length){const re=new RegExp('('+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');document.querySelectorAll('.qa h3').forEach(h=>{h.innerHTML=h.textContent.replace(/[&<>"']/g,m=>esc(m)).replace(re,'<mark>$1</mark>')})}
+ $('most').style.display=$('tools').style.display=(words.length||cat!=='all')?'none':'';
+ $('empty').style.display=shown?'none':'block';
+ const phone=matchMedia('(max-width:600px)').matches;
+ if(phone)document.querySelectorAll('#secs .qa').forEach(a=>{const t=a.querySelector('h3');t.setAttribute('role','button');t.tabIndex=0;const open=words.length>0&&cat!=='x';if(!open)a.classList.add('fold');t.setAttribute('aria-expanded',open);});
+ $('count').textContent=words.length?`${shown} matching answer${shown===1?'':'s'}`:`${Q.length} answers, ${CATS.length} topics`;
+}
+$('q').addEventListener('input',render);
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur();const t=$('secs').firstElementChild||$('empty');t.scrollIntoView({behavior:'smooth',block:'start'});}});
+const unfold=a=>{if(!a)return;a.classList.remove('fold');a.querySelector('h3')?.setAttribute('aria-expanded','true');};
+$('secs').addEventListener('click',e=>{const t=e.target.closest('h3[role=button]');if(!t)return;const a=t.parentElement;const f=a.classList.toggle('fold');t.setAttribute('aria-expanded',!f);});
+$('secs').addEventListener('keydown',e=>{const t=e.target.closest('h3[role=button]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click();}});
+$('toprow').addEventListener('click',e=>{const c=e.target.closest('.tcard');if(c)unfold(document.querySelector(c.getAttribute('href')));});
+let wasPhone=matchMedia('(max-width:600px)').matches;matchMedia('(max-width:600px)').addEventListener('change',m=>{if(m.matches!==wasPhone){wasPhone=m.matches;render();}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render();});
+render();
+// ---------- tools ----------
+const qi=t=>Q.findIndex(x=>x.q===t);
+const qlink=(t,label)=>`<a href="#" data-q="${esc(t)}">${label||'Read more'}</a>`;
+function resetFilters(){$('q').value='';cat='all';document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.c==='all'));render();}
+function goTo(i){resetFilters();const el=$('q'+i);if(!el)return;el.classList.remove('fold');el.querySelector('h3')?.setAttribute('aria-expanded','true');el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800);}
+const tabs=[...document.querySelectorAll('#tooltabs .tab')];
+function showTab(id){tabs.forEach(t=>{const on=t.dataset.t===id;t.setAttribute('aria-selected',on);$('p-'+t.dataset.t).hidden=!on;});}
+$('tooltabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showTab(t.dataset.t);});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[data-q]');if(a){e.preventDefault();goTo(qi(a.dataset.q));return;}
+ const na=e.target.closest('a[href="#s-notaccepted"]');if(na){e.preventDefault();resetFilters();document.querySelectorAll('#s-notaccepted .qa').forEach(a=>{a.classList.remove('fold');a.querySelector('h3')?.setAttribute('aria-expanded','true')});$('s-notaccepted').scrollIntoView({behavior:'smooth'});return;}
+ const p=e.target.closest('a[data-tab]');if(p){e.preventDefault();resetFilters();showTab(p.dataset.tab);$('tools').scrollIntoView({behavior:'smooth'});}
+});
+
+// 1. Can I sell this?
+const CUR=[
+ ['car seat carseat booster infant seat','check','Car seats','Accepted with a visible manufacture date and at least one year left before it expires.','What are the car seat rules?'],
+ ['crib','check','Cribs','Only cribs made on or after June 28, 2011. Crib mobiles and bedding sets aren’t accepted.'],
+ ['squishmallow squishy squish','check','Squishmallows','12 inches or bigger is fine. Smaller ones aren’t accepted this season.'],
+ ['stuffed animal stuffie plush teddy bear','no','Stuffed animals','Not accepted unless they have batteries, or are Squishmallows 12 inches or bigger.'],
+ ['mamaroo rockaroo swing rocker','check','MamaRoo and RockaRoo','MamaRoo versions 1.0–4.0 and RockaRoo only if the recall fix has been done.'],
+ ['stroller wagon jogger','yes','Strollers and wagons','Accepted as large items if they’re clean. Dirty strollers are turned away.','How do large items work?'],
+ ['pack play playard pack n play','yes','Pack ’n Plays','Accepted as large items if clean and not ripped.','How do large items work?'],
+ ['shoe sneaker cleat boot sandal','yes','Shoes','Accepted, up to 10 pairs per gender. Cleats count as shoes.','How many shoes can I bring?'],
+ ['costume dress up dressup halloween','yes','Costumes and dress-up','Accepted. Recital dance and gymnastics costumes aren’t, at the spring sale.','Costumes and dress-up clothes?'],
+ ['book','yes','Kids’ books','Most are fine with a barcode on the back. The books list below has the exceptions.','Do bagged toys and books need a tag, or just a barcode?'],
+ ['toy puzzle game lego','yes','Toys and games','Accepted if complete, working and not recalled. Bag small pieces and tape boxes shut.','How do I package a toy with lots of pieces?'],
+ ['clothe clothing shirt pant dress coat jacket outfit','yes','Kids’ clothes','Accepted if clean, current and in season. Everything hung counts toward the hanging limit.','What counts toward the hanging limit?'],
+ ['haakaa milk collector','check','Haakaa-style milk collectors','The team has said these were OK, but breast pumps are on the list now. Ask before you tag one.'],
+ ['monitor electronic tablet','check','Monitors and electronics','There are extra rules for these.','Electronics and monitors?'],
+ ['teen junior','yes','Teen sizes','Accepted in the teen section. Women’s and adult brands go to Spaghetti Straps.','What goes in the teen section?'],
+ ['hanger','no','Hangers as items','Not sold as items, except zip-tied bundles of 10 or more in the bargain bins. You still need wire hangers to hang your clothes.','Which way do hangers face?'],
+ ['bike bicycle scooter','check','Bikes and scooters','Usually taken as large items. Check the large-items rules for this season.','How do large items work?']
+];
+const SYN={'Breast pumps':'pump','Weighted sleep':'sleepsack','Baby carriers':'ergo tula sling','Diaper Genies':'pail','Used infant-care':'nosefrida snot sucker','DVDs':'movie','Remote-control':'rc','M-rated':'videogame','Bedding sets':'comforter quilt','Potty seats':'potty','Baby Brezza':'brezza','Sanitizers':'sterilizer','Lamps':'nightlight','Purses, bags':'purse backpack lunchbox','Party supplies':'party','Wall hangings':'art','Sleeping bags':'sleepingbag'};
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ');
+const toks=s=>norm(s).split(' ').filter(w=>w.length>1).map(w=>w.replace(/ies$/,'y').replace(/s$/,''));
+const NA=[];Q.forEach(x=>{if(x.c!=='notaccepted')return;(x.a.match(/<li>.*?<\/li>/g)||[]).forEach(li=>{const t=li.replace(/<[^>]+>/g,'');const syn=Object.keys(SYN).find(k=>t.startsWith(k));NA.push({k:toks(t+' '+(syn?SYN[syn]:'')),v:'no',t,why:`On this season’s not-accepted list (${x.q.toLowerCase()}).`});});});
+const CK=CUR.map(([k,v,t,why,q])=>({k:toks(k),v,t,why,q})).concat(NA);
+const hit=(qt,k)=>k.some(w=>w===qt||(qt.length>=3&&w.startsWith(qt))||(w.length>=4&&qt.startsWith(w)));
+const VL={no:'Not accepted',yes:'Accepted',check:'Check first'};
+const EX=['car seat','Squishmallow','crib','diaper bag','DVDs','breast pump','shoes','bagged pants'];
+$('ckex').innerHTML=EX.map(e=>`<button type="button">${e}</button>`).join('');
+$('ckex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ckq').value=b.textContent;check();});
+function check(){
+ const q=$('ckq').value.trim();const qt=toks(q);
+ if(!qt.length){$('ckres').innerHTML='';return;}
+ const m=CK.filter(e=>qt.every(t=>hit(t,e.k))).slice(0,6);
+ const gs=`<a href="${GS(q)}">Search the group ↗</a>`;
+ $('ckres').innerHTML=m.length?m.map(e=>`<div><span class="v v-${e.v}">${VL[e.v]}</span><div><b>${esc(e.t)}</b><p>${esc(e.why)} ${e.q&&qi(e.q)>=0?qlink(e.q):''}</p></div></div>`).join(''):
+  `<div><span class="v v-yes">Not listed</span><div><b>“${esc(q)}” isn’t on this season’s not-accepted list</b><p>It’s usually fine if it’s for kids, clean, complete, working, in season and not recalled. ${gs}</p></div></div>`;
+}
+$('ckq').addEventListener('input',check);
+
+// 2. Key dates
+const LOC='MidAmerica Sports Center, 1906 Watterson Trail, Louisville, KY 40299';
+const EV=[
+ ['Little T seller registration opens','202612102000',60,'$20 fee at littletsale.com. Spots fill fast.','',30,'Thu Dec 10, 8pm'],
+ ['Little T shift sign-ups open','202701122000',60,'Sign up for shifts in your seller account.','',30,'Tue Jan 12, 8pm'],
+ ['Little T shift sign-ups final','202702012300',30,'Shift sign-ups must be final by 11pm.','',1440,'Mon Feb 1, 11pm'],
+ ['Little T Drop & Go','202702080900',660,'Drive-thru drop-off, 9am–8pm. Unsold items are donated.',LOC,1440,'Mon Feb 8, 9am–8pm',0],
+ ['Little T drop-off','202702090800',660,'Regular drop-off by appointment. Allow 20–30 minutes.',LOC,1440,'Tue Feb 9, 8am–7pm'],
+ ['Little T worker pre-sales','202702101200',60,'Early Bird 12pm, Peeps 3pm, All Workers 5pm.',LOC,120,'Wed Feb 10, from 12pm',0],
+ ['Little T seller pre-sales','202702110900',60,'Drop & Go sellers 9am, sellers 1pm, VIP 5pm. Bring your ticket and +1.',LOC,120,'Thu Feb 11, from 9am'],
+ ['Little T sale (open to all)','202702121000',540,'Open to everyone Fri and Sat, 10am–7pm.',LOC,120,'Fri–Sat Feb 12–13, 10am–7pm',1,'RRULE:FREQ=DAILY;COUNT=2'],
+ ['Little T half-price Sunday','202702141100',360,'Half-price pre-sale 11am (sellers and VIPs), public 1–5pm.',LOC,120,'Sun Feb 14, 11am–5pm'],
+ ['Little T seller pick-up','202702171200',360,'Pick up unsold items, 12–6pm.',LOC,1440,'Wed Feb 17, 12–6pm']
+];
+// Louisville is on Eastern Standard Time (UTC-5) for all of these dates
+const utc=(s,addMin=0)=>new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10)+5,+s.slice(10,12)+addMin));
+const fmt=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+const now=Date.now();
+$('callist').innerHTML=EV.map((e,i)=>{const end=utc(e[1],e[2]);const past=end.getTime()<now;
+ const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e[0])+'&dates='+fmt(utc(e[1]))+'/'+fmt(end)+'&details='+encodeURIComponent(e[3])+(e[4]?'&location='+encodeURIComponent(e[4]):'')+(e[8]?'&recur='+encodeURIComponent(e[8]):'');
+ return `<li class="${past?'past':''}"><input type="checkbox" id="ev${i}" ${past||e[7]===0?'':'checked'} ${past?'disabled':''}><label for="ev${i}"><b>${esc(e[0].replace('Little T ',''))}</b><span class="when">${e[6]}${past?' (already happened)':''}</span></label>${past?'':`<a href="${g}" target="_blank" rel="noopener">Google ↗</a>`}</li>`;}).join('');
+let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+$('calgo').addEventListener('click',()=>{
+ const pick=EV.filter((e,i)=>$('ev'+i).checked);
+ if(!pick.length){$('calmsg').textContent='Tick at least one date first.';return;}
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Little T help desk//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ const st=fmt(new Date());const ic=s=>s.replace(/[\\;,]/g,m=>'\\'+m);
+ pick.forEach((e,i)=>{L.push('BEGIN:VEVENT','UID:lt-'+e[1]+'-'+i+'@littlet-help','DTSTAMP:'+st,'DTSTART:'+fmt(utc(e[1])),'DTEND:'+fmt(utc(e[1],e[2])),'SUMMARY:'+ic(e[0]),'DESCRIPTION:'+ic(e[3]+' Unofficial reminder. Check littletsale.com for changes.'));
+  if(e[4])L.push('LOCATION:'+ic(e[4]));if(e[8])L.push(e[8]);
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ic(e[0]),'TRIGGER:-PT'+e[5]+'M','END:VALARM','END:VEVENT');});
+ L.push('END:VCALENDAR');
+ const data=L.join('\r\n'),filename='little-t-spring-2027.ics',ok=()=>$('calmsg').textContent=`Saved ${pick.length} date${pick.length>1?'s':''}. Open the downloaded file to add them.`;
+ if(DL){DL.save({filename,data}).then(ok,()=>{$('calmsg').textContent='The file wasn’t saved. You can use the Google links instead.'});return;}
+ if(window.claude){$('calmsg').textContent='Downloads aren’t available here. Use the Google links instead.';return;}
+ const url=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));
+ const el=document.createElement('a');el.href=url;el.download=filename;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);ok();
+});
+
+// 3. Earnings
+const WK=[['Not working',70],['2–4 hours',70],['6–7 hours',70],['8–10 hours',75],['12 hours',75],['12 hours incl. a re-sort',80]];
+$('e-w').innerHTML=WK.map((w,i)=>`<option value="${i}">${w[0]} (${w[1]}%)</option>`).join('');
+const usd=n=>'$'+Math.max(0,Math.round(n)).toLocaleString('en-US');
+function est(){
+ const n=Math.min(500,Math.max(0,+$('e-n').value||0)),p=Math.max(0,+$('e-p').value||0),s=+$('e-s').value/100,w=+$('e-w').value;
+ $('e-sv').textContent=Math.round(s*100)+'%';
+ const sales=n*s*p,take=x=>sales*x/100-20;
+ $('e-out').innerHTML=`<div><span>Items sold</span><strong>${Math.round(n*s)}</strong></div><div><span>Total sales</span><strong>${usd(sales)}</strong></div><div class="hi"><span>Your share at ${WK[w][1]}%</span><strong>${usd(take(WK[w][1]))}</strong></div>`;
+ $('e-tbl').innerHTML='<tr><th>If you work</th><th class="n">Share</th><th class="n">You’d get</th></tr>'+WK.filter((x,i)=>i===0||WK[i-1][1]!==x[1]||i===w).map(x=>`<tr class="${x===WK[w]?'me':''}"><td>${x[0]}</td><td class="n">${x[1]}%</td><td class="n">${usd(take(x[1]))}</td></tr>`).join('');
+}
+['e-n','e-p','e-s','e-w'].forEach(id=>$(id).addEventListener('input',est));est();
+
+// 4. Checklists
+const LISTS=[
+ ['Before the sale',['Register and pay the $20 fee','Sign up for shifts if you want early shopping or a bigger share (Jan 12)','Sort by size and gender','Pull anything stained, outdated or on the not-accepted list','Check car seats, cribs and gear at cpsc.gov','Stay under the limits: 250 hanging, 500 total, 10 pairs of shoes per gender','Enter items and order barcodes, or print your own on Avery 5160','Choose “no discount” for anything you don’t want at half price','Tag on card stock or 3×5 cards with small safety pins','Hang on wire hangers, hook facing left like a question mark','Bag small pieces, tape boxes shut, add a tag inside bags','Book your drop-off time (or a Drop & Go slot)']],
+ ['Drop-off day',['Totes in a wagon or rolling cart','Hangers rubber-banded by size and gender','Trash bags with a hole in the bottom to cover hanging clothes','Large items ready, with claim tickets to fill out','Allow 20–30 minutes, more if you have a shift that day','Pick up your pre-sale ticket at sign-in','Take home anything inspectors hand back']],
+ ['Shopping day',['Your pre-sale ticket, and your +1 arriving with you','Big bags, a laundry basket or a rolling cart','Cash or card (cards have about a $1 fee)','Each kid’s sizes for clothes and shoes','Light clothes: it’s hot inside','Use the “check it” table before buying toys','Keep large-item receipts to collect them']],
+ ['After the sale',['Pick up unsold items Wed Feb 17, 12–6pm (not for Drop & Go)','Check your sales totals in your seller account','Watch for your check about 7–10 days later']]
+];
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('lt-ticks')||'{}')}catch(e){}
+$('lists').innerHTML=LISTS.map(([t,items],a)=>`<section><h4>${t}</h4>${items.map((x,b)=>`<label><input type="checkbox" data-k="${a}-${b}" ${ticks[a+'-'+b]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</section>`).join('');
+const saveTicks=()=>{try{localStorage.setItem('lt-ticks',JSON.stringify(ticks))}catch(e){}};
+$('lists').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];saveTicks();});
+$('ckclear').addEventListener('click',()=>{ticks={};saveTicks();document.querySelectorAll('#lists input').forEach(i=>i.checked=false);});
+$('ckprint').addEventListener('click',()=>{document.body.classList.add('pck');window.print();});
+window.addEventListener('afterprint',()=>document.body.classList.remove('pck'));
+
+// 5. First time selling
+const STEPS=[
+ ['Register on registration night','Seller registration opens Dec 10 at 8pm and costs $20.','How do I start selling?'],
+ ['Decide whether to work a shift','Working gets you earlier shopping and up to 80% of your sales.','What do I get for working?'],
+ ['Sort out what’s accepted','Use the checker above, and know the hanging and shoe limits.','What counts toward the hanging limit?','check'],
+ ['Enter items, then get barcodes','Order printed barcodes or print your own, and watch the deadline.','How do barcodes work?'],
+ ['Tag and hang everything','Hooks face left like a question mark. Pin tags through a seam.','Which way do hangers face?'],
+ ['Drop off and grab your pre-sale ticket','Book a time, or do Drop & Go and donate what doesn’t sell.','How does regular drop-off work?'],
+ ['Shop your pre-sale, then get paid','Pick up unsold items after the sale. Your check arrives by mail.','When do I get my check?']
+];
+$('steps').innerHTML=STEPS.map(s=>`<li><div><b>${s[0]}</b><p>${s[1]} ${s[3]?`<a href="#tools" data-tab="check">Open the checker</a> · `:''}${qi(s[2])>=0?qlink(s[2]):''}</p></div></li>`).join('');
+
+// 6. Pricing guide
+const PR=[
+ ['Everyday kids’ clothes','$3–5','Sellers who sell the most keep most clothes here. Newborn–4T priced higher often comes home.'],
+ ['Fleece sleepers, store-brand pajamas','under $5','Sleepers priced $6–7 with no discount were left on the racks.'],
+ ['Little Sleepies','$8–15',''],
+ ['Name-brand sets','$6–20','Higher end only for brands shoppers look for.'],
+ ['Board and toddler books','$1–2',''],
+ ['Hardback picture books','$1–3',''],
+ ['Chapter books','$2–3','Bundle a series for a deal.'],
+ ['Used shoes','$5–10','Like-new name-brand pairs around $15 sell fast.'],
+ ['Tonies figures','about $7',''],
+ ['Big-ticket toys and gear','ask the group','Post the item and retail price without a photo or link.']
+];
+
+// 7. Happening now banner (Eastern time). Each entry: [from 'YYYYMMDDHHmm', tag, text, optional link: ['tab:name' | 'q:question' | 'url', label]]. The latest entry whose start has passed is shown.
+const NOW=[
+ ['202611010000','Coming up','Seller registration for the spring sale opens Thu Dec 10 at 8pm.',['tab:cal','Add it to my calendar']],
+ ['202612102000','Open now','Seller registration is open ($20). Shift sign-ups open Jan 12 at 8pm.',['q:How do I start selling?','How to register']],
+ ['202701122000','Open now','Shift sign-ups are open until Mon Feb 1 at 11pm.',['q:What do I get for working?','What working gets you']],
+ ['202702012300','Get ready','Drop & Go is Mon Feb 8 and drop-off is Tue Feb 9. Finish tagging and book your time.',['tab:list','Open the checklists']],
+ ['202702070000','Tomorrow','Drop & Go drive-thru, Mon Feb 8, 9am–8pm.',['q:What is Drop & Go?','How Drop & Go works']],
+ ['202702080000','Today','Drop & Go until 8pm. Regular drop-off is tomorrow, 8am–7pm by appointment.',['tab:lim','Check your limits']],
+ ['202702090000','Today','Drop-off 8am–7pm by appointment. Pick up your pre-sale ticket at sign-in.',['q:How does regular drop-off work?','How drop-off works']],
+ ['202702100000','Today','Worker pre-sales: Early Bird 12pm, Peeps 3pm, All Workers 5pm.',['q:Which pre-sale can I get into?','Which one am I in?']],
+ ['202702110000','Today','Seller pre-sales: Drop & Go sellers 9am, sellers 1pm, VIP 5pm. Bring your ticket and +1.',['q:Who counts as my +1? Can I bring my kids?','Who counts as a +1']],
+ ['202702120000','Today','The sale is open to everyone, 10am–7pm, at MidAmerica Sports Center.',['q:What should I bring?','What to bring']],
+ ['202702130000','Today','The sale is open to everyone, 10am–7pm. Tomorrow is half-price day.',['q:Is it worth waiting for half-price day?','Is half price worth it?']],
+ ['202702140000','Today','Half-price Sunday: pre-sale 11am for sellers and VIPs, everyone 1–5pm.',['q:Is it worth waiting for half-price day?','Half-price tips']],
+ ['202702141700','Next','Seller pick-up is Wed Feb 17, 12–6pm. Totals update in your seller account.',['q:When do my sales totals update?','About totals']],
+ ['202702170000','Today','Seller pick-up, 12–6pm. No early or late pick-ups.',['q:How does pick-up work?','How pick-up works']],
+ ['202702171800','Done','The spring sale is over. Checks are mailed 7–10 days after pick-up. The fall sale is usually mid-to-late August.',['q:When do I get my check?','About checks']]
+];
+function etNow(){const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return p.year+p.month+p.day+p.hour+p.minute;}
+function showNow(){
+ const t=etNow();const cur=NOW.filter(n=>n[0]<=t).pop();
+ if(!cur||(cur[1]==='Done'&&t>'202704010000')){$('now').hidden=true;return;}
+ $('nowtag').textContent=cur[1];
+ let link='';if(cur[3]){const [k,l]=cur[3];if(k.startsWith('tab:'))link=` <a href="#tools" data-tab="${k.slice(4)}">${esc(l)} →</a>`;else if(k.startsWith('q:')&&qi(k.slice(2))>=0)link=' '+qlink(k.slice(2),esc(l)+' →');else if(k.startsWith('https://'))link=` <a href="${k}">${esc(l)} →</a>`;}
+ $('nowtxt').innerHTML=esc(cur[2])+link;$('now').hidden=false;
+}
+showNow();setInterval(showNow,5*60*1000);
+
+// 8. Limits counter. Each group: [title, limit, [[key,label],...]]. Totals: hanging items and all items.
+const LIM=[
+ ['Newborn–12 months, girls (hanging)',50,[['nbg','Hanging items']]],
+ ['Newborn–12 months, boys (hanging)',50,[['nbb','Hanging items']]],
+ ['Other hanging items',null,[['hg','Girls, all other sizes'],['hb','Boys, all other sizes'],['hn','Costumes, coats and other hung items']]],
+ ['Shoes, girls',10,[['sg','Pairs']]],
+ ['Shoes, boys',10,[['sb','Pairs']]],
+ ['Everything else',null,[['toy','Toys, games and puzzles'],['book','Books'],['bin','Bargain-bin items'],['big','Large items and gear'],['oth','Other']]]
+];
+const HANG=['nbg','nbb','hg','hb','hn'];const LIMH=250,LIMT=500;
+let cnt={};try{cnt=JSON.parse(localStorage.getItem('lt-counts')||'{}')}catch(e){}
+const meter=(n,lim,label)=>{const r=n/lim,c=r>1?'over':r>=.9?'near':'';return `<div class="bar ${c}"><i style="width:${Math.min(100,r*100)}%"></i></div><div class="lstat ${c}">${label}: ${n} of ${lim}${r>1?` (${n-lim} over)`:r>=.9?' (almost there)':''}</div>`;};
+const sum=keys=>keys.reduce((a,k)=>a+(cnt[k]||0),0);
+function drawLim(){
+ const allKeys=LIM.flatMap(g=>g[2].map(x=>x[0]));
+ $('lim').innerHTML=`<div class="grp"><h4>Your totals</h4>${meter(sum(HANG),LIMH,'Hanging items')}${meter(sum(allKeys),LIMT,'All items')}</div>`+
+ LIM.map(([t,lim,rows])=>`<div class="grp"><h4>${t}${lim?`<span>limit ${lim}</span>`:''}</h4>${rows.map(([k,l])=>`<div class="ctr"><label for="c-${k}">${l}</label><div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="One fewer: ${l}">−</button><input id="c-${k}" data-k="${k}" type="number" min="0" max="999" inputmode="numeric" value="${cnt[k]||0}"><button type="button" data-k="${k}" data-d="1" aria-label="One more: ${l}">+</button></div></div>`).join('')}${lim?meter(sum(rows.map(r=>r[0])),lim,'Counted'):''}</div>`).join('');
+}
+const saveCnt=()=>{try{localStorage.setItem('lt-counts',JSON.stringify(cnt))}catch(e){}};
+$('lim').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;cnt[k]=Math.max(0,(cnt[k]||0)+ +b.dataset.d);saveCnt();const sel=`button[data-k="${k}"][data-d="${b.dataset.d}"]`;drawLim();document.querySelector('#lim '+sel)?.focus();});
+$('lim').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;cnt[i.dataset.k]=Math.max(0,Math.min(999,Math.round(+i.value||0)));saveCnt();drawLim();});
+$('limclear').addEventListener('click',()=>{cnt={};saveCnt();drawLim();});
+drawLim();
+
+$('ptbl').innerHTML='<tr><th>Item</th><th>Sellers suggest</th><th>Notes</th></tr>'+PR.map(r=>`<tr><td>${r[0]}</td><td class="t"><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
+
+}
+</script>
+</body>
+</html>

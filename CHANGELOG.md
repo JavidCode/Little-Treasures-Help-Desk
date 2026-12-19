@@ -36,3 +36,11 @@
 
 ## 2026-12-17
 - Scheduled update skipped: Facebook asked for a sign-in in the built-in browser. No posts read, no changes. State file left as-is (lastRun still Dec 15), so the next run covers the gap. The Dec 15 draft (proposed, not yet published) is kept and will carry over.
+
+## 2026-12-18
+- Scheduled update skipped: Facebook asked for a sign-in in the built-in browser. No posts read, no changes. State file left as-is (lastRun still Dec 15), so the next run covers the gap. No draft pending (the Dec 15 changes were already published Dec 17).
+
+## 2026-12-19
+- Read 3 new group posts (Dec 15–19), none from the sale team. littletsale.com dates, times, pre-sales, drop-off, pick-up and shift sign-up dates still match the site. Published Dec 19 (Claude artifact and GitHub):
+  - Counts raised by one: Who can work, and when do sign-ups open? (1 → 2), Where do I find wire hangers? (45 → 46).
+  - Not added: one-off questions on whether clothing tags need a description and how to hang jeans on wire hangers (no answers yet; will add if they come up again).
